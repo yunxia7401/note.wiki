@@ -61,6 +61,6 @@
    *14: 数组名.length 用于获取数组的长度。 如： int[] score={12,13,45}; for(i=1;i<score.length;i++){System.out.println("数组中第"+(i+1)+":"+score}
 15. Java使用Arrays类操作Java中的数组
    *15: Arrays.sort(数组名)就可以将数组名按升序排序/Arrays.toString(数组名)表示将数组转换成字符串。
-16. 
+16.问题： 今天练习的时候，发现一个问题，就是在eclipse里面正常运行，在命令行中也去运行试试看，结果不行，找不到主函数，后来发现eclipse里面多了一个package。
 
 
