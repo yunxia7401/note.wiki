@@ -7,3 +7,5 @@
                e.灵活的运行时配置 f.主要介绍“测试组”  g.支持依赖测试方法，并行测试，负载测试，局部故障 h.灵活的插件AI
                i.支持多线程测试。
 5. TestNG几种不同的方法可以被调用：a.testng.xml文件 b.ant c.命令行
+6. TestNG文件需要把下载好的jar文件放到相应的目录下，并去设置环境变量(control panel->system and security->advance->system variables)。variable name:[TestNG_Home]/variable value: [c:\TestNG(相应的目录)]
+7. 怎么创建testng.xml配置文件:项目右键---TestNG -----> Convert to TestNG
