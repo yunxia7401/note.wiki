@@ -9,3 +9,4 @@
 5. TestNG几种不同的方法可以被调用：a.testng.xml文件 b.ant c.命令行
 6. TestNG文件需要把下载好的jar文件放到相应的目录下，并去设置环境变量(control panel->system and security->advance->system variables)。variable name:[TestNG_Home]/variable value: [c:\TestNG(相应的目录)]
 7. 怎么创建testng.xml配置文件:项目右键---TestNG -----> Convert to TestNG
+8. 怎么测试TestNG：有2种方法：a.右键->Run As ->TestNG Test b.通过testng.xml文件来执行，把要执行的case，放入testngxml文件中，右键点击testng.xml->Run As
