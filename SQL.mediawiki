@@ -17,3 +17,4 @@
                  WHEN sex='1' THEN '男'
                  WHEN sex='2' THEN '女'
                  ELSE '其他' END
+7. 存储过程：是一组预先编译好的T-SQL语句。可提高效率。
