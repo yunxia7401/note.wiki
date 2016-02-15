@@ -1,3 +1,4 @@
+SQL是结构化查询语言 SQL Server是数据库管理系统
 1. 如何去除重复的字段名：distinct,关键词distinct用于唯一不同的值。<br>
 2. 分组，排序,Having：group by, order by,Having语句一般与group by一起用，group by不能与where连用。<br>
 3. a,b表示2个数据表；内连接和外链接：内连接分为相等连接和自然连接。 内连接格式：select a.*,b.* from a inner join b on a.id=b.parent_id 
@@ -25,3 +26,9 @@
     = 表示要与查询出来的结果全部一样
 9. mysql中出现乱码的解决方法：因为自身录入是UTF-8，只需要改为GDK的形式就好了：set names gbk; <br>
 10. 插入语句的使用方式有2种：insert into...value...和insert.(表名).select语句...
+11. SQL索引:索引是数据库的搜索引擎，加快数据检索特定的查找表。即类似于目录，并且有超链接。
+       a.创建索引：create index index_name on table_name
+       b.单列索引：create index index_name on table_name（column_name）
+       c.唯一索引：create union index index_name on table_name（column_name）
+       d.组合索引：create index index_name on table_name（column1，column2）
+       e.删除索引：drop index index_name
