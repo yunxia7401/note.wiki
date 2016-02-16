@@ -39,6 +39,7 @@ SQL是结构化查询语言 SQL Server是数据库管理系统
      更新视图：update customers_view set age=35 where name="Ramesh"; update更新的是表的字段里面的数据；alter更新的是表的结构。
                即表名是你家，在你家添加一个厕所(表的字段添加更改)，用alter,在厕所里面把蹲式马桶改为马桶（表中字段里面的数据更改）
                就用update，把厕所改为厨房用change.
+     删掉视图：分2种，删掉视图表：drop view view_name; 删掉视图里面的数据：delete from view_name where age=20;
 
 
 
