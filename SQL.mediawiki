@@ -25,7 +25,7 @@ SQL是结构化查询语言 SQL Server是数据库管理系统
     <、<= any和some只要小于其中任意一个，即比最大值小即可，比3小就好了；
     = 表示要与查询出来的结果全部一样
 9. mysql中出现乱码的解决方法：因为自身录入是UTF-8，只需要改为GDK的形式就好了：set names gbk; <br>
-10. 插入语句的使用方式有2种：insert into...value...和insert.(表名).select语句...
+10. 插入语句的使用方式有2种：insert into...value...和insert.(表名).select语句...<BR>
 11. SQL索引:索引是数据库的搜索引擎，加快数据检索特定的查找表。即类似于目录，并且有超链接。
        a.创建索引：create index index_name on table_name
        b.单列索引：create index index_name on table_name（column_name）
