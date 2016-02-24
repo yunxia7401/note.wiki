@@ -1,4 +1,4 @@
-SQL是结构化查询语言 SQL Server是数据库管理系统
+SQL是结构化查询语言 SQL Server是数据库管理系统<br>
 1. 如何去除重复的字段名：distinct,关键词distinct用于唯一不同的值。<br>
 2. 分组，排序,Having：group by, order by,Having语句一般与group by一起用，group by不能与where连用。<br>
 3. a,b表示2个数据表；内连接和外链接：内连接分为相等连接和自然连接。 内连接格式：select a.*,b.* from a inner join b on a.id=b.parent_id 
@@ -35,12 +35,11 @@ SQL是结构化查询语言 SQL Server是数据库管理系统
 12. SQL视图：存储在数据库中的相关名称的SQL语句。它是预定义的SQL查询形式的组合物。其中with check option语句是create view的语句
 选项，目的是确保所有的更新和插入满足视图定义的条件。
 ex： create view customers_view AS select name,age from customers where age is not null with check option;
-此时with check option拒绝任何age为空的值插入视图表中。
+此时with check option拒绝任何age为空的值插入视图表中。<br>
 更新视图：update customers_view set age=35 where name="Ramesh"; update更新的是表的字段里面的数据；alter更新的是表的结构。
 即表名是你家，在你家添加一个厕所(表的字段添加更改)，用alter,在厕所里面把蹲式马桶改为马桶（表中字段里面的数据更改）
-就用update，把厕所改为厨房用change.
-删掉视图：分2种，删掉视图表：drop view view_name; 删掉视图里面的数据：delete from view_name where age=20;
-
+就用update，把厕所改为厨房用change.<br>
+删掉视图：分2种，删掉视图表：drop view view_name; 删掉视图里面的数据：delete from view_name where age=20;<br>
 
 
 
