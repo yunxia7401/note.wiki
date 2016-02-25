@@ -1,32 +1,37 @@
-SQL是结构化查询语言 SQL Server是数据库管理系统<br>
-1. 如何去除重复的字段名：distinct,关键词distinct用于唯一不同的值。<br>
-2. 分组，排序,Having：group by, order by,Having语句一般与group by一起用，group by不能与where连用。<br>
-3. a,b表示2个数据表；内连接和外链接：内连接分为相等连接和自然连接。 内连接格式：select a.*,b.* from a inner join b on a.id=b.parent_id 
+SQL是结构化查询语言 SQL Server是数据库管理系统
+1. 如何去除重复的字段名，%的用法：distinct,关键词distinct用于唯一不同的值。like有2个通配符%和_,_表示一个字符，%表示一个及以上的字符。
+2. 分组，排序,Having：group by, order by,Having语句一般与group by一起用，group by不能与where连用。having子句必须在order by子句之前。
+3. a,b表示2个数据表；内连接和外链接：内连接分为相等连接和自然连接。 内连接格式：select a.*,b.* from a inner join b on a.id=b.parent_id <br>
    外连接分为左连接(Left outer join | Left join)和右连接(Right outer join| Right join)。
-   左连接的格式：左连接  select a.*,b.* from a left join b on a.id=b.parent_id左连接的意思是左边的表中的值与右边的匹配，不匹配的值右边的表用Null来表示；即左表里面的全部，右表里面的匹配的，不匹配的为NULL
+   左连接的格式：左连接  select a.*,b.* from a left join b on a.id=b.parent_id左连接的意思是左边的表中的值与右边的匹配，不匹配的值右边的表用Null来表示；即左表里面的全部，右表里面的匹配的，不匹配的为NULL<br>
    右连接的格式：  右连接select a.*,b.* from a right join b on a.id=b.parent_id   右连接的意思是右边表的值与左边的表进行匹配，不匹配的值左边的表用NULL表示，即右连接中的所有值必须被表示出来，左边的表的值不一定都被表示出来。
-   全连接的格式：完全连接select a.*,b.* from a full join b on a.id=b.parent_id  
-4. Group by的用法：分组，先排序后分组。在返回的字段中，这些字段要么包含在Group by语句中，要么有聚合函数。<br>
-5. Not in的用法：in可以選擇與列表中的任意一個值匹配的行。not in表示子查詢返回一列零值或更多值。<br>
+   全连接的格式：完全连接select a.*,b.* from a full join b on a.id=b.parent_id 
+4. Group by的用法：分组，先排序后分组。在返回的字段中，这些字段要么包含在Group by语句中，要么有聚合函数。
+5. Not in的用法：in可以選擇與列表中的任意一個值匹配的行。not in表示子查詢返回一列零值或更多值。
    not exist的用法:exist与in在2个表差不多的时候效率一样；一个表大，一个表小，exist比in效率高。
-6. sql语句CASE WHEN的用法：case有2种格式，简单case函数和case搜索函数。case函数只返回第一个符合条件的值。可用于不同条件的分组，check<br>
-   case简单函数：CASE sex 
+6. sql语句CASE WHEN的用法：case有2种格式，简单case函数和case搜索函数。case函数只返回第一个符合条件的值。可用于不同条件的分组，check
+     case简单函数：CASE sex 
                 WHEN '1' THEN '男'
                 WHEN '2' THEN '女' 
                 ELSE '其他' END
-   case搜索函数： CASE
+     case搜索函数： CASE
                  WHEN sex='1' THEN '男'
                  WHEN sex='2' THEN '女'
                  ELSE '其他' END
-7. 存储过程：是一组预先编译好的T-SQL语句。可提高效率。<br>
-8. 嵌套语句子查询：一个查询语句块可以嵌套在另外一个查询块的where语句中。嵌套查询的工作方式是：先处理内查询，由内向外处理，外层查询利用内层查询的结果。子查询出现在其他语句中的select语句，用园括号括起来。子查询可以包括多个关键字和条件，如Distinct, group by,order by,limit,函数等等。子查询的外层查询可以是select ,insert,update,set或do.<br>如果子查询需要返回很多个结果，就要使用比较运算符（>、<、>=、<=、<>、！=、<=>、=）去操作，这时需要使用any、some、all关键字。<br>
-   比如表里面有值 1、2、3：
+7. 存储过程：是一组预先编译好的T-SQL语句。可提高效率。
+8. 嵌套语句子查询：一个查询语句块可以嵌套在另外一个查询块的where语句中。
+        嵌套查询的工作方式是：先处理内查询，由内向外处理，外层查询利用内层查询的结果。
+        子查询出现在其他语句中的select语句，用园括号括起来。
+        子查询可以包括多个关键字和条件，如Distinct, group by,order by,limit,函数等等。
+        子查询的外层查询可以是select ,insert,update,set或do.
+        如果子查询需要返回很多个结果，就要使用比较运算符（>、<、>=、<=、<>、！=、<=>、=）去操作，这时需要使用any、some、all关键字。
+  比如表里面有值 1、2、3：
     >、>= any和some只要大于其中任意一个，即比最小值大即可，比1大就好了；
     <、<= any和some只要小于其中任意一个，即比最大值小即可，比3小就好了；
     = 表示要与查询出来的结果全部一样
-9. mysql中出现乱码的解决方法：因为自身录入是UTF-8，只需要改为GDK的形式就好了：set names gbk; <br>
+9. mysql中出现乱码的解决方法：因为自身录入是UTF-8，只需要改为GDK的形式就好了：set names gbk; 
 10. 插入语句的使用方式有2种：insert into...value...和insert.(表名).select语句...<BR>
-11. SQL索引:索引是数据库的搜索引擎，加快数据检索特定的查找表。即类似于目录，并且有超链接。
+11. SQL索引:索引是数据库的搜索引擎，加快数据检索特定的查找表。即类似于目录，并且有超链接。索引不能更改，必须删掉重建。
        a.创建索引：create index index_name on table_name
        b.单列索引：create index index_name on table_name（column_name）
        c.唯一索引：create union index index_name on table_name（column_name）
@@ -35,12 +40,10 @@ SQL是结构化查询语言 SQL Server是数据库管理系统<br>
 12. SQL视图：存储在数据库中的相关名称的SQL语句。它是预定义的SQL查询形式的组合物。其中with check option语句是create view的语句
 选项，目的是确保所有的更新和插入满足视图定义的条件。
 ex： create view customers_view AS select name,age from customers where age is not null with check option;
-此时with check option拒绝任何age为空的值插入视图表中。<br>
-更新视图：update customers_view set age=35 where name="Ramesh"; update更新的是表的字段里面的数据；alter更新的是表的结构。
-即表名是你家，在你家添加一个厕所(表的字段添加更改)，用alter,在厕所里面把蹲式马桶改为马桶（表中字段里面的数据更改）
-就用update，把厕所改为厨房用change.<br>
-删掉视图：分2种，删掉视图表：drop view view_name; 删掉视图里面的数据：delete from view_name where age=20;<br>
-
+此时with check option拒绝任何age为空的值插入视图表中。
+        更新视图：update customers_view set age=35 where name="Ramesh"; update更新的是表的字段里面的数据；alter更新的是表的结构。即表名是你家，在你家添加一个厕所(表的字段添加更改)，用alter,在厕所里面把蹲式马桶改为马桶（表中字段里面的数据更改）就用update，把厕所改为厨房用change.
+        删掉视图：分2种，删掉视图表：drop view view_name; 删掉视图里面的数据：delete from view_name where age=20;
+13.
 
 
 
