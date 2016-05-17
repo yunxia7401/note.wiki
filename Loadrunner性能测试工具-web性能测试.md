@@ -22,3 +22,8 @@
 12. 测试用例：为实施测试而向被测试系统提供的输入数据、操作或各种环境设置以及期望结果等信息的一个特定集合。即设计一个场景使软件程序可正常运行并达到预期。即测试用例就是你一个个测试的想法。
 13. 如何设计测试用例：从3个部分去设计。a.从功能上，根据需求文档去设计测试用例 b.从UI（界面）上测试 c.从业务上，指的是一连串的动作流程。测试用例=一组输入+执行条件+预期结果
 14. 功能性测试方法：a.边界值测试 b.错误推测法 c.因果图法 d.判定表驱动法 e.等价类划分 f.决策表法
+15.Loadrunner结果图分析：场景摘要（Analysis summary）、场景状态的统计说明（Statistics summary）、5大失败事务的统计（5Worst transaction）、场景行为综述(scenario behavior time)、事务摘要（transaction summary）、http响应摘要（http responses summary）、事务性能概要（transaction performance summary）、在用户负载下事务响应时间（transaction response time under load）、事务响应时间的百分比（transaction response time(percentile)）。
+  15-1.事务概要说明transaction summary ,通过事务数越多说明系统的处理能力越强，失败的事务越少，说明系统越可靠。
+  15-2.事务性能摘要transaction performance summary:事务的平均时间、最大时间、最小时间，柱状图的落差越小说明响应时间的波动比较小，如果落差很大，那么说明系统够稳定。
+  15-3.Loadrunner处理结果数据：1.从测试结果数据中过滤和隐藏不需要的数据；2.通过自动关联、合并图表等功能，可以对数据进行任意组合。
+  15-4.Loadrunenr确定网络故障：1.随着负载增加，吞吐量（throughput）和点击率（hits）会随之增大。吞吐量随着负载的加大出现平坦或者下降，往往表明出现网络饱和。网络延迟时间的曲线突起显示有网络故障，网络sub-path的时间曲线跳跃式的突起证明存在网络故障
